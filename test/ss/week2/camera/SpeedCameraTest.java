@@ -101,4 +101,25 @@ public class SpeedCameraTest {
         assertEquals(4, town.countSpeeding());
         assertEquals(450, town.totalFines());
     }
+
+    /** Tests removing one measurement. */
+    @Test
+    public void testRemoveOneMeasurement() {
+        camera.record(50);
+        camera.removeOldest();
+        assertEquals(-1, camera.getSpeed(0));
+    }
+
+    /** Tests removing the oldest measurement after the array has grown. */
+    @Test
+    public void testRemoveOldestAfterGrow() {
+        camera.record(50);
+        camera.record(60);
+        camera.record(61);
+        camera.record(70);
+        camera.record(71);
+        camera.removeOldest();
+        assertEquals(60, camera.getSpeed(0));
+        assertEquals(71, camera.getSpeed(3));
+    }
 }

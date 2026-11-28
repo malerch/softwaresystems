@@ -32,7 +32,19 @@ public class SpeedCamera {
      * @return the average of the last k measurements in km/h; 0 if k is 0 or no measurements
      */
     public double averageLast(int k) {
-        return 0.0;
+        int total = 0;
+        if (k == 0 || this.count == 0) {
+            return 0.0;
+        }
+
+        for (int i = 0; i < k; i++) {
+            int idx = this.count - i - 1;
+            if (idx < 0) {
+                break;
+            }
+            total += this.measurements[idx];
+        }
+        return total / (double) Math.min(k, this.count);
     }
 
     /**
@@ -40,7 +52,13 @@ public class SpeedCamera {
      * @return number of speeding vehicles
      */
     public int countSpeeding() {
-        return 0;
+        int speeding = 0;
+        for (int measurement : this.measurements) {
+            if (this.fine(measurement) != 0) {
+                speeding++;
+            }
+        }
+        return speeding;
     }
 
     /**
@@ -48,7 +66,14 @@ public class SpeedCamera {
      * @return the highest speed or 0 if no measurements
      */
     public int fastest() {
-        return 0;
+        int fastest = 0;
+        for (int measurement : this.measurements) {
+            if (measurement > fastest) {
+                fastest = measurement;
+            }
+        }
+
+        return fastest;
     }
 
     /**
@@ -68,11 +93,14 @@ public class SpeedCamera {
     }
 
     /**
-     * Returns the measurement at an index.
+     * Returns the measurement at an index. Returns -1 if invalid index.
      * @param index the index to check, from 0 to getCount() - 1
      * @return the speed at index in km/h
      */
     public int getSpeed(int index) {
+        if (index < 0 || index >= this.count) {
+            return -1;
+        }
         return this.measurements[index];
     }
 
@@ -102,9 +130,16 @@ public class SpeedCamera {
 
     /**
      * Remove the oldest measurement. Remaining measurements shift one place forward.
-     * Assumes there is at least one measurement.
+     * Does nothing if there are no measurements
      */
     public void removeOldest() {
+        if (count == 0) {
+            return;
+        }
+        int[] newMeasurements = new int[this.measurements.length];
+        System.arraycopy(this.measurements, 1, newMeasurements, 0, count - 1);
+        this.measurements = newMeasurements;
+        count--;
     }
 
     /**
@@ -112,6 +147,30 @@ public class SpeedCamera {
      * @return total fines in euro
      */
     public int totalFines() {
-        return 0;
+        int total = 0;
+        for (int measurement : this.measurements) {
+            total += this.fine(measurement);
+        }
+
+        return total;
+    }
+
+    /**
+     * Returns the fine for a single speed.
+     * @param speed speed measured
+     * @return associated fine for speed
+     */
+    private int fine(int speed) {
+        if (speed <= this.limit) {
+            return 0;
+        }
+        if (speed <= this.limit + 10) {
+            return 50;
+        }
+        if (speed <= this.limit + 20) {
+            return 100;
+        }
+
+        return 200;
     }
 }
