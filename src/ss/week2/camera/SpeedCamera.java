@@ -1,5 +1,7 @@
 package ss.week2.camera;
 
+import java.util.Arrays;
+
 /**
  * Class representing a speed camera that records speeds one-by-one in a dynamic array.
  */
@@ -172,5 +174,17 @@ public class SpeedCamera {
         }
 
         return 200;
+    }
+
+    /**
+     * Returns a string representation of the camera.
+     * @return String representation of the camera
+     */
+    public String toString() {
+        String fstring = String.format("SpeedCamera (limit %d km/h):", this.limit);
+        for (int i = 0; i < this.count; i++) {
+            fstring += " " + this.measurements[i];
+        }
+        return fstring;
     }
 }

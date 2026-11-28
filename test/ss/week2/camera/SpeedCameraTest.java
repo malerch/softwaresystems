@@ -122,4 +122,13 @@ public class SpeedCameraTest {
         assertEquals(60, camera.getSpeed(0));
         assertEquals(71, camera.getSpeed(3));
     }
+
+    /** Tests string representation of camera. */
+    @Test
+    public void testToString() {
+        camera.record(85);
+        camera.record(93);
+        camera.record(78);
+        assertEquals("SpeedCamera (limit 80 km/h): 85 93 78", camera.toString());
+    }
 }
