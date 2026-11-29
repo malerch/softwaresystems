@@ -1,13 +1,11 @@
 package ss.week2.camera;
 
-import java.util.Arrays;
-
 /**
  * Class representing a speed camera that records speeds one-by-one in a dynamic array.
  */
 public class SpeedCamera {
     public static final int INITIAL_CAPACITY = 4;
-    private int limit;
+    private final int limit;
     private int[] measurements;
     private int count;
 
@@ -24,8 +22,8 @@ public class SpeedCamera {
      */
     public SpeedCamera(int limit) {
         this.limit = limit;
-        this.measurements = new int[INITIAL_CAPACITY];
-        this.count = 0;
+        measurements = new int[INITIAL_CAPACITY];
+        count = 0;
     }
 
     /**
@@ -35,18 +33,18 @@ public class SpeedCamera {
      */
     public double averageLast(int k) {
         int total = 0;
-        if (k == 0 || this.count == 0) {
+        if (k == 0 || count == 0) {
             return 0.0;
         }
 
         for (int i = 0; i < k; i++) {
-            int idx = this.count - i - 1;
+            int idx = count - i - 1;
             if (idx < 0) {
                 break;
             }
-            total += this.measurements[idx];
+            total += measurements[idx];
         }
-        return total / (double) Math.min(k, this.count);
+        return total / (double) Math.min(k, count);
     }
 
     /**
@@ -55,8 +53,8 @@ public class SpeedCamera {
      */
     public int countSpeeding() {
         int speeding = 0;
-        for (int measurement : this.measurements) {
-            if (this.fine(measurement) != 0) {
+        for (int measurement : measurements) {
+            if (fine(measurement) != 0) {
                 speeding++;
             }
         }
@@ -69,7 +67,7 @@ public class SpeedCamera {
      */
     public int fastest() {
         int fastest = 0;
-        for (int measurement : this.measurements) {
+        for (int measurement : measurements) {
             if (measurement > fastest) {
                 fastest = measurement;
             }
@@ -83,7 +81,7 @@ public class SpeedCamera {
      * @return total number of measurements
      */
     public int getCount() {
-        return this.count;
+        return count;
     }
 
     /**
@@ -91,7 +89,7 @@ public class SpeedCamera {
      * @return the speed limit in km/h
      */
     public int getLimit() {
-        return this.limit;
+        return limit;
     }
 
     /**
@@ -100,10 +98,10 @@ public class SpeedCamera {
      * @return the speed at index in km/h
      */
     public int getSpeed(int index) {
-        if (index < 0 || index >= this.count) {
+        if (index < 0 || index >= count) {
             return -1;
         }
-        return this.measurements[index];
+        return measurements[index];
     }
 
     /**
@@ -111,10 +109,10 @@ public class SpeedCamera {
      * @param speed the measured speed
      */
     public void record(int speed) {
-        if (count == this.measurements.length) {
-            this.measurements = this.doubleArray(this.measurements);
+        if (count == measurements.length) {
+            measurements = doubleArray(measurements);
         }
-        this.measurements[count] = speed;
+        measurements[count] = speed;
         count++;
     }
 
@@ -138,9 +136,9 @@ public class SpeedCamera {
         if (count == 0) {
             return;
         }
-        int[] newMeasurements = new int[this.measurements.length];
-        System.arraycopy(this.measurements, 1, newMeasurements, 0, count - 1);
-        this.measurements = newMeasurements;
+        int[] newMeasurements = new int[measurements.length];
+        System.arraycopy(measurements, 1, newMeasurements, 0, count - 1);
+        measurements = newMeasurements;
         count--;
     }
 
@@ -150,8 +148,8 @@ public class SpeedCamera {
      */
     public int totalFines() {
         int total = 0;
-        for (int measurement : this.measurements) {
-            total += this.fine(measurement);
+        for (int measurement : measurements) {
+            total += fine(measurement);
         }
 
         return total;
@@ -163,13 +161,13 @@ public class SpeedCamera {
      * @return associated fine for speed
      */
     private int fine(int speed) {
-        if (speed <= this.limit) {
+        if (speed <= limit) {
             return 0;
         }
-        if (speed <= this.limit + 10) {
+        if (speed <= limit + 10) {
             return 50;
         }
-        if (speed <= this.limit + 20) {
+        if (speed <= limit + 20) {
             return 100;
         }
 
@@ -180,11 +178,13 @@ public class SpeedCamera {
      * Returns a string representation of the camera.
      * @return String representation of the camera
      */
+    @Override
     public String toString() {
-        String fstring = String.format("SpeedCamera (limit %d km/h):", this.limit);
-        for (int i = 0; i < this.count; i++) {
-            fstring += " " + this.measurements[i];
+        StringBuilder fstring =
+                new StringBuilder(String.format("SpeedCamera (limit %d km/h):", limit));
+        for (int i = 0; i < count; i++) {
+            fstring.append(" ").append(measurements[i]);
         }
-        return fstring;
+        return fstring.toString();
     }
 }
