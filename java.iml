@@ -8,7 +8,6 @@
       <excludeFolder url="file://$MODULE_DIR$/test/ss/week2/bikes" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/week2/bikes" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/week3/fraction" />
-      <excludeFolder url="file://$MODULE_DIR$/src/ss/week3/nim" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/week3/password" />
     </content>
     <orderEntry type="inheritedJdk" />
