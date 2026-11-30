@@ -18,7 +18,9 @@ public class CipherContract {
      * @param cipher the cipher to check
      */
     public static void assertRoundTrip(Cipher cipher) {
-        // TODO
+        for (String TEXT : TEXTS) {
+            assertEquals(cipher.decrypt(cipher.encrypt(TEXT)), TEXT);
+        }
     }
 
     /**
@@ -27,6 +29,15 @@ public class CipherContract {
      * @param cipher the cipher to check
      */
     public static void assertKeepsNonLetters(Cipher cipher) {
-        // TODO
+        for (String TEXT : TEXTS) {
+            char[] textArr = TEXT.toCharArray();
+            char[] ciphertext = cipher.encrypt(TEXT).toCharArray();
+            for (int i = 0; i < textArr.length; i++) {
+                char c = Character.toLowerCase(textArr[i]);
+                if (c < 'a' || c > 'z') {
+                    assertEquals(ciphertext[i], c);
+                }
+            }
+        }
     }
 }
