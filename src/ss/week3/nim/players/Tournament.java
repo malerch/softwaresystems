@@ -9,7 +9,6 @@ import ss.week3.nim.NimPlayer;
 public class Tournament {
     /** The number of games each pair of players plays. */
     public static final int GAMES = 100;
-
     /**
      * Lets every pair of players play GAMES games of Nim against each
      * other, each with a random number of matches from 10 to 30. The two
@@ -39,6 +38,13 @@ public class Tournament {
      * @param args not used
      */
     public static void main(String[] args) {
-        // TODO
+        RandomPlayer randy = new RandomPlayer("randy");
+        GreedyPlayer greedo = new GreedyPlayer("greedo");
+        SmartPlayer smartie = new SmartPlayer("smartie");
+        NimPlayer[] players = new NimPlayer[] {randy, greedo, smartie};
+        playAll(players);
+        for (NimPlayer player : players) {
+            System.out.println(String.format("%-20s %4d", player, player.getWins()));
+        }
     }
 }
