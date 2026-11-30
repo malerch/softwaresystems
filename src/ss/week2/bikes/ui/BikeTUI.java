@@ -81,7 +81,12 @@ public class BikeTUI {
      * @return the rider, or null if there is no rider with that name
      */
     private Rider findRider(String name) {
-        return null; // TODO
+        for (Rider rider : riders) {
+            if (rider.name.equals(name)) {
+                return rider;
+            }
+        }
+        return null;
     }
 
     /**
@@ -89,7 +94,16 @@ public class BikeTUI {
      * @param name the name of the rider, or null if none was given
      */
     private void doRent(String name) {
-        // TODO
+        Rider rider = findRider(name);
+        if (rider == null) {
+            return;
+        }
+        Bike bike = station.rentBike(rider);
+        if (bike != null) {
+            System.out.printf("%s rents %s\n", name, bike.toString());
+        } else {
+            System.out.printf("%s already has %s\n", name, rider.getBike().toString());
+        }
     }
 
     /**
@@ -98,7 +112,16 @@ public class BikeTUI {
      * @param name the name of the rider, or null if none was given
      */
     private void doReturn(String name) {
-        // TODO
+        Rider rider = findRider(name);
+        if (rider == null) {
+            return;
+        }
+        boolean ok = station.returnBike(rider);
+        if (ok) {
+            System.out.printf("%s rents %s\n", name, rider.getBike().toString());
+        } else {
+            System.out.printf("%s has no bike", name);
+        }
     }
 
     /**

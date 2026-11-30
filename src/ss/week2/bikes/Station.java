@@ -5,7 +5,7 @@ package ss.week2.bikes;
  */
 public class Station {
     private Bike[] docks;
-    private String name;
+    private final String name;
     private int dockedCount;
 
     public Station(String name, int numDocks) {
@@ -81,8 +81,7 @@ public class Station {
 
     @Override
     public String toString() {
-        StringBuilder stationString =
-                new StringBuilder(String.format("Station %s:", name));
+        StringBuilder stationString = new StringBuilder(String.format("Station %s:", name));
         for (int i = 0; i < docks.length; i++) {
             if (docks[i] == null) {
                 stationString.append(" empty");
