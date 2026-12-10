@@ -58,19 +58,21 @@ public class Station {
      * @return The bike, or null if no bike was available or the rider is already renting.
      */
     public Bike rentBike(Rider rider) {
-        Bike rentingBike = null;
-        for (Bike dockedBike : docks) {
-            if (dockedBike != null) {
-                rentingBike = dockedBike;
+        int bikeIdx = 0;
+        for (int i = 0; i < docks.length; i++) {
+            if (docks[i] != null) {
+                bikeIdx = i;
                 break;
             }
         }
-        if (rentingBike == null) {
+        Bike bike = docks[bikeIdx];
+        if (bike == null || rider.getBike() != null) {
             return null;
         }
-        rider.rent(rentingBike);
+        rider.rent(bike);
+        docks[bikeIdx] = null;
         dockedCount--;
-        return rentingBike;
+        return bike;
     }
 
     /**

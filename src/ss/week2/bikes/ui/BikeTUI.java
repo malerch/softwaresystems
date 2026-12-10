@@ -96,6 +96,7 @@ public class BikeTUI {
     private void doRent(String name) {
         Rider rider = findRider(name);
         if (rider == null) {
+            System.out.printf("Unknown rider: %s\n", name);
             return;
         }
         Bike bike = station.rentBike(rider);
@@ -116,11 +117,12 @@ public class BikeTUI {
         if (rider == null) {
             return;
         }
+        Bike bike = rider.getBike();
         boolean ok = station.returnBike(rider);
         if (ok) {
-            System.out.printf("%s rents %s\n", name, rider.getBike().toString());
+            System.out.printf("%s returns %s\n", name, bike.toString());
         } else {
-            System.out.printf("%s has no bike", name);
+            System.out.printf("%s has no bike\n", name);
         }
     }
 
