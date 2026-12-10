@@ -19,6 +19,7 @@ public class StationTest {
         station = new Station("Central", 2);
         bike7 = new Bike(7);
         bike8 = new Bike(8);
+        ann = new Rider("ann");
     }
 
     /** Tests renting from an empty station. */

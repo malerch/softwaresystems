@@ -69,4 +69,23 @@ public class RiderTest {
         assertNull(bike.getRider());
         assertNull(ann.giveBack()); // nothing left to give back
     }
+
+    public static void main(String[] args) {
+        Bike a = new Bike(1);
+        Bike b = a;
+        Bike c = new Bike(1);
+        Rider ann = new Rider("Ann");
+        ann.rent(b);
+        System.out.println(a.getRider() == ann);
+        System.out.println(c.getRider());
+        System.out.println(a == b);
+        System.out.println(a == c);
+        Rider bob = new Rider("Bob");
+        System.out.println(bob.rent(a));
+        ann.giveBack();
+        System.out.println(bob.rent(a));
+        Bike[] bikes = {a, c};
+        bikes[0] = null;
+        System.out.println(a.getNumber());
+    }
 }

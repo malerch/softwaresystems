@@ -65,6 +65,9 @@ public class Station {
                 break;
             }
         }
+        if (rentingBike == null) {
+            return null;
+        }
         rider.rent(rentingBike);
         dockedCount--;
         return rentingBike;
@@ -76,8 +79,10 @@ public class Station {
      * @return whether the method succeeded
      */
     public boolean returnBike(Rider rider) {
+        if (rider.getBike() == null || isFull()) {
+            return false;
+        }
         Bike bike = rider.giveBack();
-        boolean ok = bike != null;
         return park(bike);
     }
 
