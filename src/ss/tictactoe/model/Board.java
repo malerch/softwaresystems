@@ -229,19 +229,24 @@ public class Board {
         String s = "";
         for (int i = 0; i < DIM; i++) {
             String row = "";
-            for (int j = 0; j < DIM; j++) {
-                row += " " + getField(i, j).toString().substring(0, 1)
-                        .replace("E", " ") + " ";
-                if (j < DIM - 1) {
-                    row = row + "|";
-                }
-            }
+            row = rowToString(row, i);
             s = s + row + DELIM + NUMBERING[i * 2];
             if (i < DIM - 1) {
                 s = s + "\n" + LINE + DELIM + NUMBERING[i * 2 + 1] + "\n";
             }
         }
         return s;
+    }
+
+    private String rowToString(String row, int i) {
+        for (int j = 0; j < DIM; j++) {
+            row += " " + getField(i, j).toString().substring(0, 1)
+                    .replace("E", " ") + " ";
+            if (j < DIM - 1) {
+                row = row + "|";
+            }
+        }
+        return row;
     }
 
     /**

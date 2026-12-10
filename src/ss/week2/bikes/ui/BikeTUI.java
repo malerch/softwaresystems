@@ -82,7 +82,7 @@ public class BikeTUI {
      */
     private Rider findRider(String name) {
         for (Rider rider : riders) {
-            if (rider.name.equals(name)) {
+            if (rider.getName().equals(name)) {
                 return rider;
             }
         }

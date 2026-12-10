@@ -48,6 +48,7 @@ public class Station {
             return false;
         }
         docks[dockedCount] = bike;
+        dockedCount++;
         return true;
     }
 
@@ -58,13 +59,14 @@ public class Station {
      */
     public Bike rentBike(Rider rider) {
         Bike rentingBike = null;
-        for (Bike dockedBike : bikes) {
+        for (Bike dockedBike : docks) {
             if (dockedBike != null) {
                 rentingBike = dockedBike;
                 break;
             }
         }
         rider.rent(rentingBike);
+        dockedCount--;
         return rentingBike;
     }
 
