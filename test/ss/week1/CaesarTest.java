@@ -10,28 +10,28 @@ import org.junit.jupiter.api.Test;
 public class CaesarTest {
     @Test
     void shiftLetterTest() {
-        assertEquals('d', SecretMessages.shiftLetter('a', 3));
-        assertEquals('D', SecretMessages.shiftLetter('A', 3));
-        assertEquals('b', SecretMessages.shiftLetter('y', 3));
-        assertEquals('!', SecretMessages.shiftLetter('!', 3));
+        assertEquals('d', CaesarCipher.shiftLetter('a', 3));
+        assertEquals('D', CaesarCipher.shiftLetter('A', 3));
+        assertEquals('b', CaesarCipher.shiftLetter('y', 3));
+        assertEquals('!', CaesarCipher.shiftLetter('!', 3));
     }
 
     @Test
     void encryptTest() {
         assertEquals("Khoor, Zruog!",
-                     SecretMessages.caesarEncrypt("Hello, World!", 3));
-        assertEquals("abc ABC", SecretMessages.caesarEncrypt("xyz XYZ", 3));
-        assertEquals("123 !?, #", SecretMessages.caesarEncrypt("123 !?, #", 5));
+                     CaesarCipher.caesarEncrypt("Hello, World!", 3));
+        assertEquals("abc ABC", CaesarCipher.caesarEncrypt("xyz XYZ", 3));
+        assertEquals("123 !?, #", CaesarCipher.caesarEncrypt("123 !?, #", 5));
         // the letter e with an accent stays the same
-        assertEquals("fdi\u00e9", SecretMessages.caesarEncrypt("caf\u00e9", 3));
-        assertEquals("", SecretMessages.caesarEncrypt("", 3));
+        assertEquals("fdi\u00e9", CaesarCipher.caesarEncrypt("caf\u00e9", 3));
+        assertEquals("", CaesarCipher.caesarEncrypt("", 3));
     }
 
     @Test
     void decryptTest() {
         assertEquals("Hello, World!",
-                     SecretMessages.caesarDecrypt("Khoor, Zruog!", 3));
-        assertEquals("xyz XYZ", SecretMessages.caesarDecrypt("abc ABC", 3));
-        assertEquals("Same", SecretMessages.caesarDecrypt("Same", 0));
+                     CaesarCipher.caesarDecrypt("Khoor, Zruog!", 3));
+        assertEquals("xyz XYZ", CaesarCipher.caesarDecrypt("abc ABC", 3));
+        assertEquals("Same", CaesarCipher.caesarDecrypt("Same", 0));
     }
 }

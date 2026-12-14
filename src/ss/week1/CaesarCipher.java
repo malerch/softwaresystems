@@ -1,6 +1,5 @@
 package ss.week1;
 
-import static java.lang.Character.PARAGRAPH_SEPARATOR;
 import static java.lang.Character.toLowerCase;
 
 /**
@@ -8,7 +7,7 @@ import static java.lang.Character.toLowerCase;
  * letters a to z and A to Z are encrypted, and they keep their case; all
  * other characters stay the same.
  */
-public class SecretMessages {
+public class CaesarCipher {
     /**
      * Decrypt a test vigenere ciphertext with the given key and print to the console.
      *

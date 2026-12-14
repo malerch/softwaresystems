@@ -11,7 +11,7 @@ public class VigenereTest {
     @Test
     void encryptTest() {
         assertEquals("Lxfopv ef rnhr!",
-                     SecretMessages.vigenereEncrypt("Attack at dawn!", "lemon"));
+                     CaesarCipher.vigenereEncrypt("Attack at dawn!", "lemon"));
     }
 
     @Test
@@ -19,20 +19,20 @@ public class VigenereTest {
         // Without the spaces, the letters are encrypted in the same way:
         // spaces do not use up a letter of the key.
         assertEquals("LXFOPVEFRNHR",
-                     SecretMessages.vigenereEncrypt("ATTACKATDAWN", "lemon"));
-        assertEquals("bcd", SecretMessages.vigenereEncrypt("abc", "b"));
+                     CaesarCipher.vigenereEncrypt("ATTACKATDAWN", "lemon"));
+        assertEquals("bcd", CaesarCipher.vigenereEncrypt("abc", "b"));
     }
 
     @Test
     void decryptTest() {
         assertEquals("Attack at dawn!",
-                     SecretMessages.vigenereDecrypt("Lxfopv ef rnhr!", "lemon"));
-        assertEquals("xyz", SecretMessages.vigenereDecrypt("abc", "d"));
+                     CaesarCipher.vigenereDecrypt("Lxfopv ef rnhr!", "lemon"));
+        assertEquals("xyz", CaesarCipher.vigenereDecrypt("abc", "d"));
     }
 
     @Test
     void nonalphaTest() {
         assertEquals("béc",
-                     SecretMessages.vigenereEncrypt("aéa", "bc"));
+                     CaesarCipher.vigenereEncrypt("aéa", "bc"));
     }
 }

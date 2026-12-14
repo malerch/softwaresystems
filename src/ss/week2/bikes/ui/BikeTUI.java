@@ -115,6 +115,7 @@ public class BikeTUI {
     private void doReturn(String name) {
         Rider rider = findRider(name);
         if (rider == null) {
+            System.out.printf("Unknown rider: %s\n", name);
             return;
         }
         Bike bike = rider.getBike();

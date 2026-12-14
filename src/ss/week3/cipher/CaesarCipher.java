@@ -14,8 +14,9 @@ public class CaesarCipher implements Cipher {
         this.shift = shift % 26;
     }
 
+
     public static void main(String[] args) {
-        CaesarCipher cipher = new CaesarCipher(3);
+            CaesarCipher cipher = new CaesarCipher(3);
         cipher.encrypt("Hello, World!");
         cipher.encrypt("xyz XYZ");
         cipher.encrypt("caf\u00e9");
@@ -64,7 +65,7 @@ public class CaesarCipher implements Cipher {
     public String decrypt(String text) {
         shift = 26 - shift;
         String plaintext = encrypt(text);
-        shift += 26;
+        shift = -shift + 26;
         return plaintext;
     }
 }

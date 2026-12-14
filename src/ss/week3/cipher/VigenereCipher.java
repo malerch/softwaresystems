@@ -72,6 +72,7 @@ public class VigenereCipher implements Cipher {
             inverseKey[i] = (char) ('a' + (26 - (key.charAt(i) - 'a')));
         }
 
-        return vigenereEncrypt(text, new String(inverseKey));
+        key = new String(inverseKey);
+        return encrypt(text);
     }
 }
