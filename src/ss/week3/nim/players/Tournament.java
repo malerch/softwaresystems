@@ -38,10 +38,10 @@ public class Tournament {
      * @param args not used
      */
     public static void main(String[] args) {
-        RandomPlayer randy = new RandomPlayer("randy");
-        GreedyPlayer greedo = new GreedyPlayer("greedo");
-        SmartPlayer smartie = new SmartPlayer("smartie");
-        NimPlayer[] players = new NimPlayer[] {randy, greedo, smartie};
+        RandomPlayer random = new RandomPlayer("random");
+        GreedyPlayer greedy = new GreedyPlayer("greedy");
+        SmartPlayer smart = new SmartPlayer("smart");
+        NimPlayer[] players = new NimPlayer[] {random, greedy, smart};
         playAll(players);
         for (NimPlayer player : players) {
             System.out.println(String.format("%-20s %4d", player, player.getWins()));

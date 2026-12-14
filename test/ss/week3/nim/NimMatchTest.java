@@ -30,8 +30,8 @@ public class NimMatchTest {
     /** Tests that illegal moves make the player take 1 match. */
     @Test
     public void testIllegalMoves() {
-        ScriptedPlayer player0 = new ScriptedPlayer("player0", new int[] {3, 4, 0});
-        ScriptedPlayer player1 = new ScriptedPlayer("player1", new int[] {2, 2, 1});
+        ScriptedPlayer player0 = new ScriptedPlayer("player0", new int[] {7, 3, 3});
+        ScriptedPlayer player1 = new ScriptedPlayer("player1", new int[] {0, 3, 1});
 
         NimMatch match = new NimMatch(player0, player1, game.getPile());
         assertEquals(player1, match.play(true));
