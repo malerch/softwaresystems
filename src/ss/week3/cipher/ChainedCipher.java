@@ -21,6 +21,7 @@ public class ChainedCipher implements Cipher {
         for (Cipher cipher : ciphers) {
             ciphertext = cipher.encrypt(ciphertext);
         }
+
         return ciphertext;
     }
 

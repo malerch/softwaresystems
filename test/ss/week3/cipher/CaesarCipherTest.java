@@ -18,17 +18,12 @@ public class CaesarCipherTest {
 
     @Test
     void encryptTest() {
-        assertEquals("Khoor, Zruog!",
-                     cipher.encrypt("Hello, World!"));
         assertEquals("abc ABC", cipher.encrypt("xyz XYZ"));
-
-        cipher = new CaesarCipher(5);
-        assertEquals("123 !?, #", cipher.encrypt("123 !?, #"));
-
-        cipher = new CaesarCipher(3);
-        // the letter e with an accent stays the same
-        assertEquals("fdi\u00e9", cipher.encrypt("caf\u00e9"));
+        CipherContract.assertKeepsNonLetters(cipher);
         assertEquals("", cipher.encrypt(""));
+
+        cipher = new CaesarCipher(10);
+        assertEquals("Foxs, fsns, fsms", cipher.encrypt("Veni, vidi, vici"));
 
         cipher = new CaesarCipher(36);
         assertEquals("Foxs, fsns, fsms", cipher.encrypt("Veni, vidi, vici"));
@@ -36,20 +31,15 @@ public class CaesarCipherTest {
 
     @Test
     void decryptTest() {
-        assertEquals("Hello, World!",
-                     cipher.decrypt("Khoor, Zruog!"));
         assertEquals("xyz XYZ", cipher.decrypt("abc ABC"));
-        assertEquals("Same", cipher.decrypt(cipher.encrypt("Same")));
-        assertEquals("", cipher.decrypt(""));
-        assertEquals("Programming is fun", cipher.decrypt("Surjudpplqj lv ixq"));
-
-        cipher = new CaesarCipher(0);
-        assertEquals("Same", cipher.decrypt("Same"));
+        CipherContract.assertRoundTrip(cipher);
 
         cipher = new CaesarCipher(10);
         assertEquals("Veni, vidi, vici", cipher.decrypt("Foxs, fsns, fsms"));
 
         cipher = new CaesarCipher(36);
         assertEquals("Veni, vidi, vici", cipher.decrypt("Foxs, fsns, fsms"));
+
+        assertEquals("", cipher.decrypt(""));
     }
 }
