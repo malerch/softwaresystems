@@ -3,7 +3,7 @@ package ss.week3.cipher;
 /**
  * Class for a Caesar cipher implementing the cipher interface.
  */
-public class CaesarCipher implements Cipher {
+public class CaesarCipher extends LetterCipher {
     private int shift;
 
     /**
@@ -23,49 +23,13 @@ public class CaesarCipher implements Cipher {
         System.out.println(new CaesarCipher(62).decrypt("Foxs, fsns, fsms"));
     }
 
-    /**
-     * Shifts a letter the given number of places further in the alphabet,
-     * wrapping around from z to a. The letter keeps its case.
-     * @param c the character to shift
-     * @param shift the number of places, from 0 to 25
-     * @return the shifted letter, or c itself if it is not one of the
-     *         letters a to z or A to Z
-     */
-    public static char shiftLetter(char c, int shift) {
-        if (c >= 'a' && c <= 'z') {
-            return (char) ((c - 'a' + shift) % 26 + 'a');
-        } else if (c >= 'A' && c <= 'Z') {
-            return (char) ((c - 'A' + shift) % 26 + 'A');
-        }
-        return c;
+    @Override
+    protected int encryptLetter(int letter) {
+        return (letter + shift) % 26;
     }
 
-    /**
-     * Encrypts a text with the Caesar cipher: every letter is shifted the
-     * given number of places.
-     * @param text the text to encrypt
-     * @return the encrypted text
-     */
     @Override
-    public String encrypt(String text) {
-        char[] plaintext = text.toCharArray();
-        char[] ciphertext = new char[plaintext.length];
-        for (int i = 0; i < plaintext.length; i++) {
-            ciphertext[i] = shiftLetter(plaintext[i], shift);
-        }
-        return new String(ciphertext);
-    }
-
-    /**
-     * Decrypts a text that was encrypted with caesarEncrypt.
-     * @param text the text to decrypt
-     * @return the decrypted text
-     */
-    @Override
-    public String decrypt(String text) {
-        shift = 26 - shift;
-        String plaintext = encrypt(text);
-        shift = -shift + 26;
-        return plaintext;
+    protected int decryptLetter(int letter) {
+        return (letter + (26 - shift)) % 26;
     }
 }

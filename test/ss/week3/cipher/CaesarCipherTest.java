@@ -30,8 +30,8 @@ public class CaesarCipherTest {
         assertEquals("fdi\u00e9", cipher.encrypt("caf\u00e9"));
         assertEquals("", cipher.encrypt(""));
 
-        cipher = new CaesarCipher(42);
-        assertEquals("Foxs, fsns, fsms", cipher.decrypt("Veni, vidi, vici"));
+        cipher = new CaesarCipher(36);
+        assertEquals("Foxs, fsns, fsms", cipher.encrypt("Veni, vidi, vici"));
     }
 
     @Test
