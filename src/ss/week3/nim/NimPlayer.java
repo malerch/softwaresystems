@@ -7,7 +7,7 @@ public abstract class NimPlayer {
     private final String name;
     private int numWins;
 
-    public NimPlayer(String name) {
+    protected NimPlayer(String name) {
         this.name = name;
         numWins = 0;
     }

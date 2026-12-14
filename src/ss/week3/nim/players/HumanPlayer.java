@@ -7,7 +7,7 @@ import ss.week3.nim.NimPlayer;
  * Class for a human nim player.
  */
 public class HumanPlayer extends NimPlayer {
-    private Scanner in;
+    private final Scanner in;
 
     public HumanPlayer(String name, Scanner in) {
         super(name);
