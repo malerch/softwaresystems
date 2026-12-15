@@ -46,6 +46,13 @@ public class PasswordGenerator {
      *         not prove that no such password exists)
      */
     public String generate(PasswordRule rule) {
-        return null; // TODO
+        int length = Math.max(defaultLength, rule.minimumLength());
+        for (int i = 0; i < MAX_ATTEMPTS; i++) {
+            String passwordCandidate = randomCandidate(length);
+            if (rule.accepts(passwordCandidate)) {
+                return passwordCandidate;
+            }
+        }
+        return null;
     }
 }
