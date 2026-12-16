@@ -16,7 +16,7 @@ public class HumanPlayer extends AbstractPlayer {
     @Override
     protected NimMove chooseMove(NimGame game) {
         NimMove move = null;
-        while (!game.isValidMove(move) || move == null) {
+        while (move == null || !game.isValidMove(move)) {
             System.out.println("Type a pile and a number of matches");
             try {
                 int pile = Integer.parseInt(in.next());

@@ -140,6 +140,7 @@ public class NimGame {
       @ \old(piles).get(i) == piles.get(i));
       @ ensures \old(piles).size() == piles.size();
       @ ensures !isOver() ==> \old(currentPlayer) == 1 - currentPlayer;
+      @ ensures isOver() ==> getWinner() == currentPlayer;
       @*/
     public void doMove(NimMove move) {
         piles.set(move.getPile(), piles.get(move.getPile()) - move.getAmount());
