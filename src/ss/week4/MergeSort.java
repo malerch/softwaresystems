@@ -5,6 +5,7 @@ import java.util.List;
 
 public class MergeSort {
     /*@
+      @ requires data != null;
       @ ensures (\forall int i, j; 0 <= i & i < j & j < \result.size();
       @ (\result.get(i)).compareTo(\result.get(j)) < 0);
       @ ensures (\result.size() == data.size());

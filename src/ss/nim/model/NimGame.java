@@ -1,6 +1,8 @@
 package ss.nim.model;
 
+import java.util.ArrayList;
 import java.util.List;
+import ss.week3.nim.NimPlayer;
 
 /**
  * A game of Nim with several piles of matches. Two players, 0 and 1, take
@@ -13,6 +15,9 @@ public class NimGame {
     //@ public invariant getCurrentPlayer() == 0
     //@         || getCurrentPlayer() == 1;
 
+    private /*@ spec_public @*/ List<Integer> piles;
+    private /*@ spec_public @*/ int currentPlayer;
+
     /**
      * Creates a game with the given piles. Player 0 begins.
      * @param piles the number of matches in each pile, all at least 0;
@@ -23,8 +28,13 @@ public class NimGame {
     //@           piles.get(i) >= 0);
     //@ ensures getPiles().equals(piles) && getCurrentPlayer() == 0;
     //@ pure
+    public NimGame(List<Integer> piles, int currentPlayer) {
+        this.piles = new ArrayList<>(piles);
+        this.currentPlayer = currentPlayer;
+    }
+
     public NimGame(List<Integer> piles) {
-        // TODO
+        this(piles, 0);
     }
 
     /**
@@ -34,7 +44,7 @@ public class NimGame {
      */
     //@ spec_pure
     public List<Integer> getPiles() {
-        return null; // TODO
+        return new ArrayList<>(piles);
     }
 
     /**
@@ -44,7 +54,7 @@ public class NimGame {
      */
     //@ pure
     public int getCurrentPlayer() {
-        return 0; // TODO
+        return currentPlayer;
     }
 
     /**
@@ -56,7 +66,12 @@ public class NimGame {
     //@         0 <= i && i < getPiles().size(); getPiles().get(i) == 0);
     //@ pure
     public boolean isOver() {
-        return false; // TODO
+        for (int pile : piles) {
+            if (pile > 0) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -67,7 +82,10 @@ public class NimGame {
     //@ ensures !isOver() ==> \result == -1;
     //@ pure
     public int getWinner() {
-        return -1; // TODO
+        if (!isOver()) {
+            return -1;
+        }
+        return currentPlayer;
     }
 
     /**
@@ -85,7 +103,7 @@ public class NimGame {
     //@         && move.getAmount() <= getPiles().get(move.getPile());
     //@ pure
     public boolean isValidMove(NimMove move) {
-        return false; // TODO
+        return getValidMoves().contains(move);
     }
 
     /**
@@ -100,7 +118,13 @@ public class NimGame {
     //@         0 <= i && i < getPiles().size(); getPiles().get(i));
     //@ pure
     public List<NimMove> getValidMoves() {
-        return null; // TODO
+        List<NimMove> validMoves = new ArrayList<>();
+        for (int i = 0; i < piles.size(); i++) {
+            for (int j = 1; j <= piles.get(i); j++) {
+                validMoves.add(new NimMove(i, j));
+            }
+        }
+        return validMoves;
     }
 
     /**
@@ -108,9 +132,20 @@ public class NimGame {
      * player's turn, unless the game is over.
      * @param move the move; it must be valid
      */
-    // TODO: JML
+    /*@
+      @ requires move != null;
+      @ requires isValidMove(move);
+      @ ensures piles.get(move.getPile()) == \old(piles).get(move.getPile()) - move.getAmount();
+      @ ensures (\forall int i; i > 0 & i < piles.size() & i != move.getPile();
+      @ \old(piles).get(i) == piles.get(i));
+      @ ensures \old(piles).size() == piles.size();
+      @ ensures !isOver() ==> \old(currentPlayer) == 1 - currentPlayer;
+      @*/
     public void doMove(NimMove move) {
-        // TODO
+        piles.set(move.getPile(), piles.get(move.getPile()) - move.getAmount());
+        if (!isOver()) {
+            currentPlayer = 1 - currentPlayer;
+        }
     }
 
     /**
@@ -124,7 +159,7 @@ public class NimGame {
     //@ ensures \result.getCurrentPlayer() == getCurrentPlayer();
     //@ pure
     public NimGame deepCopy() {
-        return null; // TODO
+        return new NimGame(piles, currentPlayer);
     }
 
     /**
@@ -134,13 +169,13 @@ public class NimGame {
     @Override
     public String toString() {
         List<Integer> piles = getPiles();
-        String result = "";
+        StringBuilder result = new StringBuilder();
         for (int i = 0; i < piles.size(); i++) {
             if (i > 0) {
-                result = result + ", ";
+                result.append(", ");
             }
-            result = result + "pile " + i + ": " + piles.get(i);
+            result.append("pile ").append(i).append(": ").append(piles.get(i));
         }
-        return result;
+        return result.toString();
     }
 }

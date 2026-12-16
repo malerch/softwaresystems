@@ -35,7 +35,11 @@ public class Fibonacci {
     /*@
       @ requires n >= 0;
       @ ensures \result >= n;
+      @ ensures n == 0 ==> \result == 0;
+      @ ensures n == 1 ==> \result == 1;
+      @ ensures n >= 2 ==> \result == fibonacci(n - 1) + fibonacci(n - 2);
       @*/
+    /*@ pure @*/
     public static long fibonacci(int n) {
 
         if (n == 0) {
