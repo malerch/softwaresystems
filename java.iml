@@ -7,7 +7,6 @@
       <sourceFolder url="file://$MODULE_DIR$/test" isTestSource="true" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/calculator" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/networking" />
-      <excludeFolder url="file://$MODULE_DIR$/src/ss/nim/model/Player.java" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/solver" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/tictactoe" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/week5" />
