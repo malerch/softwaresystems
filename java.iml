@@ -14,6 +14,9 @@
       <excludeFolder url="file://$MODULE_DIR$/src/ss/week5" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/week6" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/week7" />
+      <excludeFolder url="file://$MODULE_DIR$/test/ss/calculator" />
+      <excludeFolder url="file://$MODULE_DIR$/test/ss/nim" />
+      <excludeFolder url="file://$MODULE_DIR$/test/ss/nim/model" />
       <excludeFolder url="file://$MODULE_DIR$/test/ss/week5" />
       <excludeFolder url="file://$MODULE_DIR$/test/ss/week6" />
       <excludeFolder url="file://$MODULE_DIR$/test/ss/week7" />

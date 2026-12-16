@@ -77,6 +77,7 @@ public class FractionTest {
         );
     }
 
+    /** Tests that a fraction doesn't equal a string. */
     @Test
     public void testNotEqualString() {
         assertNotEquals(
@@ -85,11 +86,23 @@ public class FractionTest {
         );
     }
 
+    /** Tests that the hash codes of two identical strings are equal. */
     @Test
     public void testEqualHashCodes() {
         assertEquals(
                 new Fraction(4, 5).hashCode(),
                 new Fraction(4, 5).hashCode()
         );
+    }
+
+    /** Tests fraction comparisons. */
+    @Test
+    public void testCompareTo() {
+        assertEquals(-1, new Fraction(-1, 2).compareTo(
+                new Fraction(1, 3)
+        ));
+        assertEquals(0, new Fraction(2, 4).compareTo(
+                new Fraction(1, 2)
+        ));
     }
 }

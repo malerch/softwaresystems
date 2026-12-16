@@ -3,7 +3,7 @@ package ss.week3.fraction;
 import ss.week1.Gcd;
 
 /** Class for a fraction. */
-public class Fraction {
+public class Fraction implements Comparable<Fraction> {
     private final int numerator;
     private final int denominator;
 
@@ -63,5 +63,10 @@ public class Fraction {
     @Override
     public int hashCode() {
         return 31 * numerator + denominator;
+    }
+
+    @Override
+    public int compareTo(Fraction other) {
+        return Integer.compare(numerator * other.denominator, denominator * other.numerator);
     }
 }
