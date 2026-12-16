@@ -16,7 +16,7 @@ public class MergeSort {
         }
         List<E> fst = mergeSort(data.subList(0, data.size() / 2));
         List<E> snd = mergeSort(data.subList(data.size() / 2, data.size()));
-        List<E> result = new ArrayList<E>();
+        List<E> result = new ArrayList<>();
         int fi = 0;
         int si = 0;
         while (fi < fst.size() && si < snd.size()) {
@@ -36,5 +36,4 @@ public class MergeSort {
         }
         return result;
     }
-
 }
