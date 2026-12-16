@@ -30,6 +30,12 @@ public class Fibonacci {
     * @param n Index of the Fibonacci number to be calculated
     * @return nth Fibonacci number
     */
+    // Requires from the input that n is an int >= 0
+    // Ensures that output is >= n
+    /*@
+      @ requires n >= 0;
+      @ ensures \result >= n;
+      @*/
     public static long fibonacci(int n) {
 
         if (n == 0) {
