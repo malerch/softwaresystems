@@ -25,11 +25,26 @@ public interface Basket {
      * Adds one of the given product to the basket.
      * @param product the name of the product
      */
+    /*@
+      @ requires product != null;
+      @ ensures size() == \old(size()) + 1;
+      @ ensures count(product) == \old(count(product)) + 1;
+      @ ensures (\forall String otherProduct; count(otherProduct) > 0 & otherProduct != product;
+      @ count(otherProduct) == \old(count(otherProduct)));
+      @*/
     void add(String product);
 
     /**
      * Removes one of the given product from the basket.
      * @param product the name of the product; it must be in the basket
      */
+    /*@
+      @ requires product != null;
+      @ requires count(product) > 0;
+      @ ensures size() == \old(size()) - 1;
+      @ ensures count(product) == \old(count(product)) - 1;
+      @ ensures (\forall String otherProduct; count(otherProduct) > 0 & otherProduct != product;
+      @ count(otherProduct) == \old(count(otherProduct)));
+      @*/
     void remove(String product);
 }
