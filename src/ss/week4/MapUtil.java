@@ -12,25 +12,41 @@ public class MapUtil {
       @ ensures \result ==> !(\exists K k1, k2;
       @ map.keySet().contains(k1) && map.keySet().contains(k2) && !k1.equals(k2)
       @ && map.get(k1).equals(map.get(k2)));
+      @ pure
       @*/
     public static <K, V> boolean isOneOnOne(Map<K, V> map) {
-         for (K x1 : map.keySet()) {
-             for (K x2 : map.keySet()) {
-                 if (x1 != x2 && map.get(x1).equals(map.get(x2))) {
-                     return false;
-                 }
-             }
-         }
-         return true;
+        for (K x1 : map.keySet()) {
+            for (K x2 : map.keySet()) {
+                if (x1 != x2 && map.get(x1).equals(map.get(x2))) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
+    /*@
+      @ ensures (\forall V value; map.values().contains(value); \result.keySet().contains(value));
+      @ ensures (\forall K key; map.keySet().contains(key);
+      @ (\forall V value; map.values().contains(value); \result.get(value).contains(key)));
+      @ ensures (\forall V value; \result.keySet().contains(value);
+      @ ((\num_of K key; \result.get(value).contains(key); !map.get(key).equals(value)) == 0));
+      @ pure
+      @*/
     public static <K, V> Map<V, Set<K>> inverse(Map<K, V> map) {
-
-         return null;
+        Map<V, Set<K>> inverse = new HashMap<V, Set<K>>();
+        for (K key : map.keySet()) {
+            V value = map.get(key);
+            if (!inverse.containsKey(value)) {
+                inverse.put(value, new HashSet<>());
+            }
+            inverse.get(value).add(key);
+        }
+        return inverse;
     }
 
     public static <K, V, W> Map<K, W> compose(Map<K, V> f, Map<V, W> g) {
-         // TODO: implement
-         return null;
+        // TODO: implement
+        return null;
     }
 }
