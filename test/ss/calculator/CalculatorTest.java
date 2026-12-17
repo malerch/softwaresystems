@@ -126,4 +126,31 @@ class CalculatorTest {
         assertEquals(100.0/6, calculator.pop());
         assertThrows(StackEmptyException.class, () -> calculator.pop()); // and test if stack now empty
     }
+
+    @Test
+    void testDup() throws StackEmptyException {
+        calculator.push(0.5);
+        calculator.push(123);
+        calculator.dup();
+        assertEquals(calculator.pop(), calculator.pop());
+
+        calculator.pop();
+        assertThrows(StackEmptyException.class, () -> calculator.dup());
+    }
+
+    @Test
+    void testMod() throws DivideByZeroException, StackEmptyException {
+        calculator.push(7);
+        calculator.push(3);
+        calculator.mod();
+        assertEquals(1.0, calculator.pop());
+
+        calculator.push(7);
+        calculator.pop();
+        assertThrows(StackEmptyException.class, () -> calculator.mod());
+
+        calculator.push(7);
+        calculator.push(0);
+        assertThrows(DivideByZeroException.class, () -> calculator.mod());
+    }
 }

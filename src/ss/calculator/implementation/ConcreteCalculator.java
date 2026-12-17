@@ -62,4 +62,26 @@ public class ConcreteCalculator implements Calculator {
         }
         values.push(numerator / denominator);
     }
+
+    @Override
+    public void dup() throws StackEmptyException {
+        if (values.empty()) {
+            throw new StackEmptyException("Stack empty");
+        }
+        values.push(values.peek());
+    }
+
+    @Override
+    public void mod() throws DivideByZeroException, StackEmptyException {
+        if (values.size() < 2) {
+            throw new StackEmptyException("Stack empty");
+        }
+        double denominator = values.pop();
+        double numerator = values.pop();
+        if (denominator == 0) {
+            values.push(Double.NaN);
+            throw new DivideByZeroException("Division by zero");
+        }
+        values.push(numerator % denominator);
+    }
 }

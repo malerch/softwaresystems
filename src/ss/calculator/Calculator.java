@@ -56,4 +56,27 @@ public interface Calculator {
      * @throws DivideByZeroException if value a had value 0
      */
     void div() throws DivideByZeroException, StackEmptyException;
+
+    /**
+     * Duplicate the value on top of the stack.
+     * For example, if the value on top of the stack is 123, push another 123 on top of the stack
+     * If there is no value on the stack, the stack remains unchanged and a StackEmptyException is
+     * thrown.
+     *
+     * @throws StackEmptyException if the stack does not have at least one value
+     */
+    void dup() throws StackEmptyException;
+
+    /**
+     * Compute the remainder after division.
+     * For example, after pushing 7 and 3, mod computes 7 % 3, which is 1.
+     * If the second operand was zero, then push the value "Double.NaN" on top of the stack and
+     * throw the exception.
+     * If there are less than two values on the stack ,the stack remains unchanged and a
+     * StackEmptyException is thrown.
+     *
+     * @throws DivideByZeroException if the second operand had a value of 0
+     * @throws StackEmptyException if the stack does not have at least two values
+     */
+    void mod() throws DivideByZeroException, StackEmptyException;
 }
