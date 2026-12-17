@@ -5,14 +5,12 @@
     <content url="file://$MODULE_DIR$">
       <sourceFolder url="file://$MODULE_DIR$/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/test" isTestSource="true" />
-      <excludeFolder url="file://$MODULE_DIR$/src/ss/calculator" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/networking" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/solver" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/tictactoe" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/week5" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/week6" />
       <excludeFolder url="file://$MODULE_DIR$/src/ss/week7" />
-      <excludeFolder url="file://$MODULE_DIR$/test/ss/calculator" />
       <excludeFolder url="file://$MODULE_DIR$/test/ss/week5" />
       <excludeFolder url="file://$MODULE_DIR$/test/ss/week6" />
       <excludeFolder url="file://$MODULE_DIR$/test/ss/week7" />

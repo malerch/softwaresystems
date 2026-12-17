@@ -8,7 +8,7 @@ import java.util.Set;
 public class MapUtil {
     /*@
       @ ensures \result ==> (\forall V value; map.values().contains(value);
-      @ (\num_of K key; map.keySet().contains(key); map.get(key) == value) <= 1);
+      @ (\num_of K key; map.keySet().contains(key); map.get(key) == value) == 1);
       @ ensures \result ==> !(\exists K k1, k2;
       @ map.keySet().contains(k1) && map.keySet().contains(k2) && !k1.equals(k2)
       @ && map.get(k1).equals(map.get(k2)));
@@ -28,7 +28,8 @@ public class MapUtil {
     /*@
       @ ensures (\forall V value; map.values().contains(value); \result.keySet().contains(value));
       @ ensures (\forall K key; map.keySet().contains(key);
-      @ (\forall V value; map.values().contains(value); \result.get(value).contains(key)));
+      @ (\forall V value; map.values().contains(value) & map.get(key) == value;
+      @ \result.get(value).contains(key)));
       @ ensures (\forall V value; \result.keySet().contains(value);
       @ ((\num_of K key; \result.get(value).contains(key); !map.get(key).equals(value)) == 0));
       @ pure

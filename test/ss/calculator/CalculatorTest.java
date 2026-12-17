@@ -7,19 +7,19 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import ss.calculator.implementation.ConcreteCalculator;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 
-@Disabled
 class CalculatorTest {
     private Calculator calculator;
 
     @BeforeEach
     void setup() {
         // Create a new calculator before each test
-        calculator = null; // FIXME replace with the actual calculator
+        calculator = new ConcreteCalculator();
     }
 
     @Test
