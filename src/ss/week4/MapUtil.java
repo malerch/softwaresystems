@@ -45,8 +45,23 @@ public class MapUtil {
         return inverse;
     }
 
+    /*@
+      @ requires (\forall V value; f.values().contains(value); g.keySet().contains(value));
+      @ ensures (\forall K key; f.keySet().contains(key); \result.keySet().contains(key));
+      @ ensures (\forall W value; g.values().contains(value); \result.values().contains(value));
+      @ ensures (\forall K keyf; f.keySet().contains(keyf);
+      @ (\forall V keyg; g.keySet().contains(keyg);
+      @ f.get(keyf) == keyg ==> \result.get(keyf) == g.get(keyg)));
+      @*/
     public static <K, V, W> Map<K, W> compose(Map<K, V> f, Map<V, W> g) {
-        // TODO: implement
-        return null;
+        Map<K, W> composition = new HashMap<>();
+        for (K keyf : f.keySet()) {
+            for (V keyg : g.keySet()) {
+                if (f.get(keyf) == keyg) {
+                    composition.put(keyf, g.get(keyg));
+                }
+            }
+        }
+        return composition;
     }
 }
